@@ -1,0 +1,479 @@
+/* Main colours and spacing used in the website */
+:root {
+  --blue: #287fbd;
+  --dark-blue: #185581;
+  --orange: #ffb52e;
+  --light-blue: #f2f7fb;
+  --text-color: #263746;
+  --gray: #647586;
+  --page-space: 2rem;
+}
+
+/* Basic styles for the whole page */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text-color);
+  background-color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: var(--blue);
+}
+
+/* Skip link is shown when using a keyboard */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: .75rem;
+  padding: .6rem;
+  background-color: white;
+}
+
+.skip-link:focus {
+  top: .75rem;
+  z-index: 10;
+}
+
+/* Header and navigation */
+.site-header {
+  background-color: white;
+  border-bottom: 1px solid #e1e8ee;
+}
+
+.header-inner {
+  min-height: 4.5rem;
+  padding: .6rem var(--page-space);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.logo {
+  color: var(--blue);
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-color);
+  font-size: .9rem;
+  text-decoration: none;
+  transition: all .25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* Hero banner */
+.hero {
+  height: 27rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--blue);
+  color: white;
+  text-align: center;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(25, 111, 178, .62);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 44rem;
+  padding: 1.25rem;
+  animation: show-banner .8s ease;
+}
+
+.hero h1 {
+  margin: 0 0 .75rem;
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: .3rem;
+  padding: .65rem 1.15rem;
+  background-color: var(--orange);
+  color: var(--text-color);
+  font-size: .95rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.button:hover {
+  background-color: #f1a51c;
+  transform: translateY(-2px);
+}
+
+/* Shared section styles */
+.section {
+  padding: 3.5rem var(--page-space);
+}
+
+.section-title {
+  margin: 0 auto 1.75rem;
+  text-align: center;
+}
+
+.section-title h2 {
+  margin: 0 0 .4rem;
+  color: var(--blue);
+  font-size: 1.9rem;
+}
+
+.section-title p {
+  margin: 0;
+  color: var(--gray);
+}
+
+/* Destination cards use CSS Grid */
+.destinations,
+.itinerary,
+.contact {
+  background-color: var(--light-blue);
+}
+
+.destination-grid {
+  max-width: 75rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.destination-card,
+.package-card,
+.review-card {
+  overflow: hidden;
+  border: 1px solid #e1e8ee;
+  border-radius: .4rem;
+  background-color: white;
+  box-shadow: 0 .2rem .6rem rgba(25, 60, 90, .08);
+  transition: all .25s ease;
+}
+
+.destination-card:hover,
+.package-card:hover,
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 .45rem .9rem rgba(25, 60, 90, .15);
+}
+
+.destination-card img {
+  height: 9.5rem;
+}
+
+.card-content {
+  padding: .9rem;
+}
+
+.card-content h3 {
+  margin: 0 0 .3rem;
+  color: var(--blue);
+  font-size: 1.2rem;
+}
+
+.card-content p {
+  margin: 0 0 .5rem;
+  color: var(--gray);
+  font-size: .9rem;
+}
+
+/* Tour packages */
+.package-grid {
+  max-width: 69rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.package-card img {
+  height: 12rem;
+}
+
+.package-card .card-content a {
+  font-size: .9rem;
+}
+
+.trip-info {
+  color: var(--gray);
+  font-size: .85rem !important;
+}
+
+.price {
+  color: #d17a00 !important;
+  font-weight: bold;
+}
+
+/* Simple itinerary list */
+.day-list {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.day-list li {
+  margin: .55rem 0;
+  border: 1px solid #dfe8ef;
+  border-radius: .3rem;
+  padding: .75rem .9rem;
+  background-color: white;
+}
+
+.day-list strong {
+  color: var(--blue);
+}
+
+/* Review cards */
+.review-grid {
+  max-width: 66rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.review-card {
+  padding: 1.1rem;
+}
+
+.review-card .stars {
+  margin: 0 0 .5rem;
+  color: #e7a323;
+  letter-spacing: .12rem;
+}
+
+.review-card blockquote {
+  margin: 0 0 .85rem;
+  font-size: .95rem;
+}
+
+.review-name {
+  margin: 0;
+  color: var(--gray);
+  font-size: .9rem;
+}
+
+/* Contact form */
+.contact-form {
+  max-width: 41rem;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  margin-bottom: .9rem;
+}
+
+.form-group label {
+  font-size: .9rem;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #cbd6df;
+  border-radius: .25rem;
+  padding: .65rem;
+  background-color: white;
+  color: var(--text-color);
+  font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid #91c6ed;
+  border-color: var(--blue);
+}
+
+/* Footer uses Flexbox for alignment */
+.site-footer {
+  padding: 1.5rem var(--page-space);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--dark-blue);
+  color: white;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: .3rem 0;
+  font-size: .9rem;
+}
+
+.site-footer a {
+  color: white;
+}
+
+/* Animation used for the hero banner */
+@keyframes show-banner {
+  from { opacity: 0; transform: translateY(.7rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+  :root {
+    --page-space: 1.5rem;
+  }
+
+  .header-inner {
+    flex-direction: column;
+  }
+
+  .destination-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  :root {
+    --page-space: 1.1rem;
+  }
+
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    gap: .65rem 1rem;
+  }
+
+  .hero {
+    height: 24rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .destination-grid,
+  .package-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+    max-width: 35rem;
+  }
+
+  .destination-card img,
+  .package-card img {
+    height: 13rem;
+  }
+
+  .section {
+    padding-top: 2.6rem;
+    padding-bottom: 2.6rem;
+  }
+}
+
+/* Small phone screens */
+@media (max-width: 480px) {
+  :root {
+    --page-space: .9rem;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .nav-links {
+    gap: .5rem .8rem;
+  }
+
+  .nav-links a {
+    font-size: .8rem;
+  }
+
+  .hero {
+    height: 21rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .section-title h2 {
+    font-size: 1.6rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Turn off animations for people who prefer less movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
